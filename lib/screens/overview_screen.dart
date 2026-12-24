@@ -67,7 +67,7 @@ class _Content extends StatelessWidget {
         const SizedBox(height: 24),
         Row(
           children: [
-            Expanded(child: Text(l10n.accounts, style: text.titleMedium)),
+            Expanded(child: Text(l10n.accounts, style: text.titleLarge)),
             TextButton.icon(
               onPressed: () => showAccountDialog(context),
               icon: const Icon(Icons.add),
@@ -125,11 +125,8 @@ class _TotalCard extends StatelessWidget {
           FittedBox(
             child: Text(
               formatMoney(total, l10n.localeName),
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 38,
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.displaySmall
+                  ?.copyWith(color: Colors.white),
             ),
           ),
         ],
@@ -232,7 +229,10 @@ class _Figure extends StatelessWidget {
             Text(label, style: text.bodyMedium),
             const SizedBox(height: 4),
             FittedBox(
-              child: Text(formatMoney(amount, locale), style: text.titleLarge),
+              child: Text(
+                formatMoney(amount, locale),
+                style: text.headlineSmall,
+              ),
             ),
           ],
         ),

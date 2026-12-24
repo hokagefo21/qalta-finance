@@ -28,16 +28,24 @@
 
 Flutter 3.50, Dart 3.14, flutter_bloc (Cubit), Firebase Authentication, Cloud Firestore, Retrofit и Dio, shared_preferences, flutter_localizations и intl. Пакет firebase_messaging подключён для следующего этапа.
 
-## Запуск
+## Запуск на Windows с нуля
 
-1. Установите [Flutter](https://docs.flutter.dev/get-started/install) и Android Studio, проверьте командой `flutter doctor`.
-2. Настройте Firebase (ниже).
-3. Подключите телефон или запустите эмулятор и выполните:
+1. Установите [Android Studio](https://developer.android.com/studio) и [Flutter](https://docs.flutter.dev/get-started/install/windows/mobile). Нужен Flutter 3.50.4 или новее. Если он уже стоит, выполните `flutter upgrade`.
+2. В Android Studio откройте Settings → Plugins и установите плагин Flutter.
+3. В терминале выполните `flutter doctor`. Если он просит принять лицензии, выполните `flutter doctor --android-licenses`.
+4. Скачайте проект: File → New → Project from Version Control, адрес `https://github.com/hokagefo21/qalta-finance`. Выберите папку без кириллицы и пробелов в пути, например `C:\dev\qalta-finance`: иначе сборка Android может не пройти.
+5. Положите файл `google-services.json` в папку `android\app`. Имя должно быть точно таким, без « (1)».
+6. В Device Manager создайте эмулятор, например Pixel, с образом **Google Play**: без сервисов Google не придут push-уведомления. Запустите его.
+7. Откройте терминал в папке проекта и выполните:
 
 ```
 flutter pub get
 flutter run
 ```
+
+Первая сборка занимает несколько минут. Дальше можно запускать зелёной кнопкой Run, выбрав эмулятор в списке устройств.
+
+Сгенерированный код (`*.g.dart` и переводы) уже лежит в репозитории, отдельно создавать его не нужно.
 
 После изменения `RatesApi` или `RatesDto` пересоздайте файлы `*.g.dart`: `dart run build_runner build`.
 
@@ -114,5 +122,5 @@ cd test/rules && npm install && npm test   # правила Firestore, нужн�
 ## Источники и инструменты
 
 - [Документация Flutter](https://docs.flutter.dev), [документация Firebase](https://firebase.google.com/docs), [документация bloc](https://bloclibrary.dev).
-- Шрифт [Onest](https://fonts.google.com/specimen/Onest), лицензия SIL OFL ([текст](assets/fonts/OFL.txt)).
+- Шрифты [Montserrat](https://fonts.google.com/specimen/Montserrat) и [Golos Text](https://fonts.google.com/specimen/Golos+Text), лицензия SIL OFL, тексты лежат в `assets/fonts`.
 - Claude Code (Anthropic): код, тесты и этот README написаны с его помощью.

@@ -59,7 +59,7 @@ class _Rates extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.rates, style: text.titleMedium),
+          Text(l10n.rates, style: text.titleLarge),
           const SizedBox(height: 12),
           Row(
             children: [

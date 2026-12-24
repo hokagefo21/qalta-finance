@@ -71,9 +71,12 @@ flutter:
   uses-material-design: true
   generate: true
   fonts:
-    - family: Onest
+    - family: Montserrat
       fonts:
-        - asset: assets/fonts/Onest.ttf
+        - asset: assets/fonts/Montserrat.ttf
+    - family: Golos Text
+      fonts:
+        - asset: assets/fonts/GolosText.ttf
 
 flutter_launcher_icons:
   android: true

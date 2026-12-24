@@ -58,12 +58,7 @@ class _AuthFormState extends State<_AuthForm> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      appName,
-                      style: theme.textTheme.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    Text(appName, style: theme.textTheme.displaySmall),
                     const SizedBox(height: 8),
                     Text(l10n.authHint, style: theme.textTheme.bodyLarge),
                     const SizedBox(height: 32),

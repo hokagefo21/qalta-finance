@@ -28,8 +28,8 @@ class AppColors extends ThemeExtension<AppColors> {
 /// Весь внешний вид собран здесь: новый дизайн меняет этот файл, а не экраны.
 abstract final class AppTheme {
   /// Шрифты текста и заголовков. Файлы подключены в pubspec.yaml.
-  static const _font = 'Onest';
-  static const _titleFont = 'Onest';
+  static const _font = 'Golos Text';
+  static const _titleFont = 'Montserrat';
   static const _sun = Color(0xFFC8F169);
   static const _onSun = Color(0xFF0D261C);
 
@@ -92,6 +92,23 @@ abstract final class AppTheme {
     return ThemeData(
       colorScheme: scheme,
       fontFamily: _font,
+      textTheme: const TextTheme(
+        // Название приложения и главная сумма.
+        displaySmall: TextStyle(
+          fontFamily: _titleFont,
+          fontSize: 38,
+          fontWeight: FontWeight.w700,
+        ),
+        // Заголовки разделов.
+        titleLarge: TextStyle(
+          fontFamily: _titleFont,
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+        ),
+        // Суммы на карточках и в списках.
+        headlineSmall: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+        titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
       scaffoldBackgroundColor: background,
       extensions: [colors],
       appBarTheme: AppBarThemeData(

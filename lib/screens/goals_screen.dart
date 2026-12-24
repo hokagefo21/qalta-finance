@@ -108,7 +108,7 @@ class _GoalCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Expanded(child: Text(goal.title, style: text.titleMedium)),
+                Expanded(child: Text(goal.title, style: text.titleLarge)),
                 IconButton(
                   tooltip: l10n.editGoal,
                   onPressed: () => showGoalDialog(context, goal: goal),
