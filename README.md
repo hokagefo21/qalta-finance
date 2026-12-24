@@ -138,3 +138,5 @@ cd test/rules && npm install && npm test   # правила Firestore, нужн�
 - [Документация Flutter](https://docs.flutter.dev), [документация Firebase](https://firebase.google.com/docs), [документация bloc](https://bloclibrary.dev).
 - Шрифты [Montserrat](https://fonts.google.com/specimen/Montserrat) и [Golos Text](https://fonts.google.com/specimen/Golos+Text), лицензия SIL OFL, тексты лежат в `assets/fonts`.
 - Claude Code (Anthropic): код, тесты и этот README написаны с его помощью.
+#   q a l t a f i n a n c e _ a p p  
+ 
