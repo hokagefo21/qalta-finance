@@ -325,6 +325,22 @@ class AppLocalizationsKk extends AppLocalizations {
   String get deleteGoalQuestion => 'Мақсатты жою керек пе? Қайтару мүмкін емес';
 
   @override
+  String get notifications => 'Хабарландырулар';
+
+  @override
+  String get notificationsOn => 'Қосулы';
+
+  @override
+  String get notificationsOff =>
+      'Өшірулі. Телефон баптауларында рұқсат беріңіз';
+
+  @override
+  String get copyToken => 'Сынақ хабарландыруының кодын көшіру';
+
+  @override
+  String get tokenCopied => 'Код көшірілді';
+
+  @override
   String get errServer => 'Сервис уақытша жауап бермейді. Кейінірек көріңіз';
 
   @override

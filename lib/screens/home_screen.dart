@@ -1,5 +1,7 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../cubit/notifications_cubit.dart';
 import '../l10n/app_localizations.dart';
 import '../models/app_user.dart';
 import 'goals_screen.dart';
@@ -33,13 +35,27 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _index = position > _addPosition ? position - 1 : position);
   }
 
+  /// Нажали на уведомление: закрываем открытые формы и показываем вкладку.
+  void _onTabRequest(BuildContext context, NotificationsState state) {
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    setState(() => _index = state.tabRequest!.tab.index);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      BlocListener<NotificationsCubit, NotificationsState>(
+        listenWhen: (before, after) => before.tabRequest != after.tabRequest,
+        listener: _onTabRequest,
+        child: _buildTabs(context),
+      );
+
+  Widget _buildTabs(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).floatingActionButtonTheme;
     return Scaffold(
       body: IndexedStack(
         index: _index,
+        // Порядок тот же, что в AppTab.
         children: [
           const OverviewScreen(),
           OperationsScreen(user: widget.user),

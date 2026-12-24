@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Логотип одним цветом: карман с вырезанным знаком тенге. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="700"
+    android:viewportHeight="700">
+    <group android:translateX="70" android:translateY="60">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M0,40a40,40 0,0 1,40 -40h480a40,40 0,0 1,40 40v260a280,280 0,0 1,-560 0zM120,104h320v64H120zM120,212h320v64H312v170h-64V276H120z" />
+    </group>
+</vector>

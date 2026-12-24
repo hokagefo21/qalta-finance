@@ -1,8 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../cubit/auth_cubit.dart';
 import '../cubit/data_status.dart';
+import '../cubit/notifications_cubit.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/settings_cubit.dart';
 import '../l10n/app_localizations.dart';
@@ -24,7 +26,10 @@ class ProfileScreen extends StatelessWidget {
   Future<void> _signOut(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final error = await context.read<AuthCubit>().signOut();
+    final auth = context.read<AuthCubit>();
+    // Токен удаляем до выхода: после него нет прав на запись.
+    await context.read<NotificationsCubit>().forgetDevice();
+    final error = await auth.signOut();
     if (error == null) return;
     messenger.showSnackBar(SnackBar(content: Text(error.text(l10n))));
   }
@@ -69,6 +74,8 @@ class ProfileScreen extends StatelessWidget {
             ],
             onChanged: (mode) => settings.setThemeMode(mode!),
           ),
+          const SizedBox(height: 16),
+          const _NotificationsCard(),
           const SizedBox(height: 32),
           OutlinedButton.icon(
             onPressed: () => _signOut(context),
@@ -117,6 +124,46 @@ class _ProfileCard extends StatelessWidget {
           ),
         };
       },
+    );
+  }
+}
+
+/// Состояние уведомлений. Код телефона нужен, чтобы отправить тестовое
+/// уведомление из консоли Firebase.
+class _NotificationsCard extends StatelessWidget {
+  const _NotificationsCard();
+
+  Future<void> _copy(BuildContext context, String token) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final text = AppLocalizations.of(context).tokenCopied;
+    await Clipboard.setData(ClipboardData(text: token));
+    messenger.showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return BlocBuilder<NotificationsCubit, NotificationsState>(
+      builder: (context, state) => Card(
+        child: ListTile(
+          leading: Icon(
+            state.isAllowed
+                ? Icons.notifications_active_outlined
+                : Icons.notifications_off_outlined,
+          ),
+          title: Text(l10n.notifications),
+          subtitle: Text(
+            state.isAllowed ? l10n.notificationsOn : l10n.notificationsOff,
+          ),
+          trailing: state.token == null
+              ? null
+              : IconButton(
+                  tooltip: l10n.copyToken,
+                  onPressed: () => _copy(context, state.token!),
+                  icon: const Icon(Icons.copy),
+                ),
+        ),
+      ),
     );
   }
 }

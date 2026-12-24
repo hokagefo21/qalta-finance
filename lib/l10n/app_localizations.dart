@@ -697,6 +697,36 @@ abstract class AppLocalizations {
   /// **'Удалить цель? Вернуть её не получится'**
   String get deleteGoalQuestion;
 
+  /// No description provided for @notifications.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления'**
+  String get notifications;
+
+  /// No description provided for @notificationsOn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включены'**
+  String get notificationsOn;
+
+  /// No description provided for @notificationsOff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выключены. Разрешите их в настройках телефона'**
+  String get notificationsOff;
+
+  /// No description provided for @copyToken.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скопировать код для тестового уведомления'**
+  String get copyToken;
+
+  /// No description provided for @tokenCopied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код скопирован'**
+  String get tokenCopied;
+
   /// No description provided for @errServer.
   ///
   /// In ru, this message translates to:

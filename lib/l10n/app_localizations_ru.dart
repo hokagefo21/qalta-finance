@@ -324,6 +324,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteGoalQuestion => 'Удалить цель? Вернуть её не получится';
 
   @override
+  String get notifications => 'Уведомления';
+
+  @override
+  String get notificationsOn => 'Включены';
+
+  @override
+  String get notificationsOff =>
+      'Выключены. Разрешите их в настройках телефона';
+
+  @override
+  String get copyToken => 'Скопировать код для тестового уведомления';
+
+  @override
+  String get tokenCopied => 'Код скопирован';
+
+  @override
   String get errServer => 'Сервис временно не отвечает. Попробуйте позже';
 
   @override

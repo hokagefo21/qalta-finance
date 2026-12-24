@@ -3,6 +3,7 @@ import 'package:finance_tracker/app.dart';
 import 'package:finance_tracker/repositories/accounts_repository.dart';
 import 'package:finance_tracker/repositories/auth_repository.dart';
 import 'package:finance_tracker/repositories/goals_repository.dart';
+import 'package:finance_tracker/repositories/notifications_repository.dart';
 import 'package:finance_tracker/repositories/operations_repository.dart';
 import 'package:finance_tracker/repositories/profile_repository.dart';
 import 'package:finance_tracker/repositories/rates_repository.dart';
@@ -12,6 +13,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_http.dart';
+import 'fake_messaging.dart';
 
 /// Приложение целиком, но вместо Firebase подделки в памяти.
 Future<FinanceApp> buildTestApp({
@@ -19,6 +21,7 @@ Future<FinanceApp> buildTestApp({
   required FakeFirebaseFirestore firestore,
   Map<String, Object> prefs = const {},
   FakeHttp? http,
+  FakeMessaging? messaging,
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   return FinanceApp(
@@ -28,6 +31,10 @@ Future<FinanceApp> buildTestApp({
     goals: GoalsRepository(firestore),
     profile: ProfileRepository(firestore),
     rates: RatesRepository(RatesApi((http ?? FakeHttp(ratesJson)).dio)),
+    notifications: NotificationsRepository(
+      messaging ?? FakeMessaging(),
+      firestore,
+    ),
     settings: SettingsRepository(await SharedPreferences.getInstance()),
   );
 }

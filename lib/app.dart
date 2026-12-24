@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'cubit/accounts_cubit.dart';
 import 'cubit/auth_cubit.dart';
 import 'cubit/goals_cubit.dart';
+import 'cubit/notifications_cubit.dart';
 import 'cubit/operations_cubit.dart';
 import 'cubit/profile_cubit.dart';
 import 'cubit/rates_cubit.dart';
@@ -12,6 +13,7 @@ import 'l10n/app_localizations.dart';
 import 'repositories/accounts_repository.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/goals_repository.dart';
+import 'repositories/notifications_repository.dart';
 import 'repositories/operations_repository.dart';
 import 'repositories/profile_repository.dart';
 import 'repositories/rates_repository.dart';
@@ -31,6 +33,7 @@ class FinanceApp extends StatelessWidget {
     required this.goals,
     required this.profile,
     required this.rates,
+    required this.notifications,
     required this.settings,
     super.key,
   });
@@ -41,6 +44,7 @@ class FinanceApp extends StatelessWidget {
   final GoalsRepository goals;
   final ProfileRepository profile;
   final RatesRepository rates;
+  final NotificationsRepository notifications;
   final SettingsRepository settings;
 
   @override
@@ -52,6 +56,7 @@ class FinanceApp extends StatelessWidget {
       RepositoryProvider.value(value: goals),
       RepositoryProvider.value(value: profile),
       RepositoryProvider.value(value: rates),
+      RepositoryProvider.value(value: notifications),
       RepositoryProvider.value(value: settings),
     ],
     child: MultiBlocProvider(
@@ -135,6 +140,12 @@ class _SessionScreen extends StatelessWidget {
           ),
           BlocProvider(
             create: (context) => RatesCubit(context.read<RatesRepository>()),
+          ),
+          BlocProvider(
+            create: (context) => NotificationsCubit(
+              context.read<NotificationsRepository>(),
+              user.uid,
+            ),
           ),
         ],
         child: HomeScreen(user: user),

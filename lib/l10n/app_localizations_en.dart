@@ -323,6 +323,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteGoalQuestion => 'Delete this goal? This cannot be undone';
 
   @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get notificationsOn => 'On';
+
+  @override
+  String get notificationsOff => 'Off. Allow them in the phone settings';
+
+  @override
+  String get copyToken => 'Copy the test notification code';
+
+  @override
+  String get tokenCopied => 'Code copied';
+
+  @override
   String get errServer => 'The service is not responding. Try later';
 
   @override
