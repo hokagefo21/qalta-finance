@@ -8,7 +8,9 @@ import 'package:finance_tracker/repositories/operations_repository.dart';
 import 'package:finance_tracker/repositories/profile_repository.dart';
 import 'package:finance_tracker/repositories/rates_repository.dart';
 import 'package:finance_tracker/repositories/settings_repository.dart';
+import 'package:finance_tracker/repositories/statement_repository.dart';
 import 'package:finance_tracker/services/rates_api.dart';
+import 'package:finance_tracker/services/statement_file_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,6 +24,7 @@ Future<FinanceApp> buildTestApp({
   Map<String, Object> prefs = const {},
   FakeHttp? http,
   FakeMessaging? messaging,
+  StatementFileService files = const StatementFileService(),
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   return FinanceApp(
@@ -35,6 +38,7 @@ Future<FinanceApp> buildTestApp({
       messaging ?? FakeMessaging(),
       firestore,
     ),
+    statements: StatementRepository(files),
     settings: SettingsRepository(await SharedPreferences.getInstance()),
   );
 }

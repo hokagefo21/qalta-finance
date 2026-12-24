@@ -340,6 +340,53 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tokenCopied => 'Код скопирован';
 
   @override
+  String get importTitle => 'Выписка из банка';
+
+  @override
+  String get importHint =>
+      'Скачайте в приложении Kaspi выписку по Kaspi Gold на русском языке в PDF и выберите её здесь. Файл читается на телефоне, никуда не отправляется и не сохраняется.';
+
+  @override
+  String get importAccount => 'Счёт выписки';
+
+  @override
+  String get importPick => 'Выбрать PDF';
+
+  @override
+  String get importOwnAccount => 'Куда ушли переводы на свой счёт';
+
+  @override
+  String get importOwnTransfer => 'Перевод на свой счёт';
+
+  @override
+  String get importCashOut => 'Снятие наличных';
+
+  @override
+  String get importDuplicate => 'Похоже на повтор';
+
+  @override
+  String importBalance(String amount) {
+    return 'Указать остаток счёта из выписки: $amount';
+  }
+
+  @override
+  String importSave(int count) {
+    return 'Сохранить отмеченные: $count';
+  }
+
+  @override
+  String importDone(int count) {
+    return 'Готово. Сохранено операций: $count';
+  }
+
+  @override
+  String get importClose => 'К операциям';
+
+  @override
+  String get errStatement =>
+      'Не удалось прочитать файл. Нужна выписка Kaspi Gold в PDF на русском языке';
+
+  @override
   String get errServer => 'Сервис временно не отвечает. Попробуйте позже';
 
   @override

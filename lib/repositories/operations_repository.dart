@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/account.dart';
 import '../models/operation.dart';
+import '../utils/app_error.dart';
 import 'firestore_helpers.dart';
 
 /// Операции пользователя. Операция и остатки счетов меняются одним пакетом
@@ -31,6 +32,51 @@ class OperationsRepository {
             ],
           ),
     );
+  }
+
+  /// Операции с [start] до [end], не включая [end]. Читаются один раз.
+  Future<List<Operation>> between(
+    String uid,
+    DateTime start,
+    DateTime end,
+  ) async {
+    try {
+      final snapshot = await _operations(uid)
+          .where('date', isGreaterThanOrEqualTo: Timestamp.fromDate(start))
+          .where('date', isLessThan: Timestamp.fromDate(end))
+          .get();
+      return [
+        for (final doc in snapshot.docs) Operation.fromMap(doc.id, doc.data()),
+      ];
+    } catch (error) {
+      throw AppError.from(error);
+    }
+  }
+
+  /// Сохраняет много операций сразу. В одном пакете Firestore допускается
+  /// до 500 записей, поэтому список делится на части.
+  Future<void> addAll(
+    String uid,
+    List<Operation> operations,
+    List<Account> accounts,
+  ) async {
+    const size = 400;
+    for (var start = 0; start < operations.length; start += size) {
+      final batch = _firestore.batch();
+      final changes = <String, int>{};
+      for (final operation in operations.skip(start).take(size)) {
+        batch.set(_operations(uid).doc(), {
+          ...operation.toMap(),
+          'createdAt': FieldValue.serverTimestamp(),
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        operation.balanceChanges(accounts).forEach((accountId, change) {
+          changes[accountId] = (changes[accountId] ?? 0) + change;
+        });
+      }
+      _changeBalances(batch, uid, changes);
+      await commitWrite(batch.commit());
+    }
   }
 
   /// Создаёт операцию. Если id уже есть (возврат удалённой), использует его.

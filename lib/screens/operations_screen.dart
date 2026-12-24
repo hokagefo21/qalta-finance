@@ -13,6 +13,7 @@ import '../widgets/labels.dart';
 import '../widgets/month_switcher.dart';
 import '../widgets/operation_tile.dart';
 import '../widgets/state_view.dart';
+import 'import_screen.dart';
 import 'operation_form_screen.dart';
 
 /// Список операций месяца по дням с фильтром по типу.
@@ -29,7 +30,23 @@ class OperationsScreen extends StatelessWidget {
       (cubit) => cubit.state.accounts.isNotEmpty,
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.tabOperations)),
+      appBar: AppBar(
+        title: Text(l10n.tabOperations),
+        actions: [
+          IconButton(
+            tooltip: l10n.importTitle,
+            onPressed: hasAccounts
+                ? () => Navigator.of(context).push(
+                    ImportScreen.route(
+                      uid: user.uid,
+                      accounts: context.read<AccountsCubit>().state.accounts,
+                    ),
+                  )
+                : null,
+            icon: const Icon(Icons.upload_file),
+          ),
+        ],
+      ),
       body: BlocBuilder<OperationsCubit, OperationsState>(
         builder: (context, state) => Column(
           children: [

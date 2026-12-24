@@ -150,6 +150,40 @@
   "notificationsOff": "Выключены. Разрешите их в настройках телефона",
   "copyToken": "Скопировать код для тестового уведомления",
   "tokenCopied": "Код скопирован",
+  "importTitle": "Выписка из банка",
+  "importHint": "Скачайте в приложении Kaspi выписку по Kaspi Gold на русском языке в PDF и выберите её здесь. Файл читается на телефоне, никуда не отправляется и не сохраняется.",
+  "importAccount": "Счёт выписки",
+  "importPick": "Выбрать PDF",
+  "importOwnAccount": "Куда ушли переводы на свой счёт",
+  "importOwnTransfer": "Перевод на свой счёт",
+  "importCashOut": "Снятие наличных",
+  "importDuplicate": "Похоже на повтор",
+  "importBalance": "Указать остаток счёта из выписки: {amount}",
+  "@importBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "importSave": "Сохранить отмеченные: {count}",
+  "@importSave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDone": "Готово. Сохранено операций: {count}",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importClose": "К операциям",
+  "errStatement": "Не удалось прочитать файл. Нужна выписка Kaspi Gold в PDF на русском языке",
   "errServer": "Сервис временно не отвечает. Попробуйте позже",
   "invalidEmail": "Введите email в виде name@mail.kz",
   "passwordShort": "Нужно не меньше 6 символов",

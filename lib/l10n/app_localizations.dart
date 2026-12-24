@@ -727,6 +727,84 @@ abstract class AppLocalizations {
   /// **'Код скопирован'**
   String get tokenCopied;
 
+  /// No description provided for @importTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выписка из банка'**
+  String get importTitle;
+
+  /// No description provided for @importHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скачайте в приложении Kaspi выписку по Kaspi Gold на русском языке в PDF и выберите её здесь. Файл читается на телефоне, никуда не отправляется и не сохраняется.'**
+  String get importHint;
+
+  /// No description provided for @importAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Счёт выписки'**
+  String get importAccount;
+
+  /// No description provided for @importPick.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать PDF'**
+  String get importPick;
+
+  /// No description provided for @importOwnAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Куда ушли переводы на свой счёт'**
+  String get importOwnAccount;
+
+  /// No description provided for @importOwnTransfer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перевод на свой счёт'**
+  String get importOwnTransfer;
+
+  /// No description provided for @importCashOut.
+  ///
+  /// In ru, this message translates to:
+  /// **'Снятие наличных'**
+  String get importCashOut;
+
+  /// No description provided for @importDuplicate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Похоже на повтор'**
+  String get importDuplicate;
+
+  /// No description provided for @importBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Указать остаток счёта из выписки: {amount}'**
+  String importBalance(String amount);
+
+  /// No description provided for @importSave.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить отмеченные: {count}'**
+  String importSave(int count);
+
+  /// No description provided for @importDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово. Сохранено операций: {count}'**
+  String importDone(int count);
+
+  /// No description provided for @importClose.
+  ///
+  /// In ru, this message translates to:
+  /// **'К операциям'**
+  String get importClose;
+
+  /// No description provided for @errStatement.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось прочитать файл. Нужна выписка Kaspi Gold в PDF на русском языке'**
+  String get errStatement;
+
   /// No description provided for @errServer.
   ///
   /// In ru, this message translates to:

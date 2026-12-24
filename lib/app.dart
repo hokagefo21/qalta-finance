@@ -18,6 +18,7 @@ import 'repositories/operations_repository.dart';
 import 'repositories/profile_repository.dart';
 import 'repositories/rates_repository.dart';
 import 'repositories/settings_repository.dart';
+import 'repositories/statement_repository.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/splash_screen.dart';
@@ -35,6 +36,7 @@ class FinanceApp extends StatelessWidget {
     required this.rates,
     required this.notifications,
     required this.settings,
+    required this.statements,
     super.key,
   });
 
@@ -46,6 +48,7 @@ class FinanceApp extends StatelessWidget {
   final RatesRepository rates;
   final NotificationsRepository notifications;
   final SettingsRepository settings;
+  final StatementRepository statements;
 
   @override
   Widget build(BuildContext context) => MultiRepositoryProvider(
@@ -58,6 +61,7 @@ class FinanceApp extends StatelessWidget {
       RepositoryProvider.value(value: rates),
       RepositoryProvider.value(value: notifications),
       RepositoryProvider.value(value: settings),
+      RepositoryProvider.value(value: statements),
     ],
     child: MultiBlocProvider(
       providers: [

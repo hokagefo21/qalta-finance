@@ -16,6 +16,7 @@ enum AppErrorType {
   userDisabled,
   permission,
   server,
+  statement,
   setup,
   unknown,
 }
@@ -69,6 +70,7 @@ extension AppErrorText on AppErrorType {
     AppErrorType.userDisabled => l10n.errDisabled,
     AppErrorType.permission => l10n.errPermission,
     AppErrorType.server => l10n.errServer,
+    AppErrorType.statement => l10n.errStatement,
     AppErrorType.setup => l10n.errSetup,
     AppErrorType.unknown => l10n.errUnknown,
   };

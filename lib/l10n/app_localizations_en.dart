@@ -338,6 +338,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tokenCopied => 'Code copied';
 
   @override
+  String get importTitle => 'Bank statement';
+
+  @override
+  String get importHint =>
+      'Download your Kaspi Gold statement in Russian as a PDF from the Kaspi app and choose it here. The file is read on your phone, never sent anywhere and not stored.';
+
+  @override
+  String get importAccount => 'Statement account';
+
+  @override
+  String get importPick => 'Choose PDF';
+
+  @override
+  String get importOwnAccount => 'Where transfers to your own account went';
+
+  @override
+  String get importOwnTransfer => 'Transfer to own account';
+
+  @override
+  String get importCashOut => 'Cash withdrawal';
+
+  @override
+  String get importDuplicate => 'Looks like a duplicate';
+
+  @override
+  String importBalance(String amount) {
+    return 'Set the account balance from the statement: $amount';
+  }
+
+  @override
+  String importSave(int count) {
+    return 'Save selected: $count';
+  }
+
+  @override
+  String importDone(int count) {
+    return 'Done. Operations saved: $count';
+  }
+
+  @override
+  String get importClose => 'To operations';
+
+  @override
+  String get errStatement =>
+      'Could not read the file. A Kaspi Gold PDF statement in Russian is needed';
+
+  @override
   String get errServer => 'The service is not responding. Try later';
 
   @override

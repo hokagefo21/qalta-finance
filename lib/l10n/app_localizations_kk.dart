@@ -341,6 +341,53 @@ class AppLocalizationsKk extends AppLocalizations {
   String get tokenCopied => 'Код көшірілді';
 
   @override
+  String get importTitle => 'Банк үзіндісі';
+
+  @override
+  String get importHint =>
+      'Kaspi қолданбасынан Kaspi Gold үзіндісін орыс тілінде PDF түрінде жүктеп, осы жерден таңдаңыз. Файл телефонда оқылады, ешқайда жіберілмейді және сақталмайды.';
+
+  @override
+  String get importAccount => 'Үзінді шоты';
+
+  @override
+  String get importPick => 'PDF таңдау';
+
+  @override
+  String get importOwnAccount => 'Өз шотыңызға аударымдар қайда түсті';
+
+  @override
+  String get importOwnTransfer => 'Өз шотыма аударым';
+
+  @override
+  String get importCashOut => 'Қолма-қол ақша алу';
+
+  @override
+  String get importDuplicate => 'Қайталанған сияқты';
+
+  @override
+  String importBalance(String amount) {
+    return 'Шот қалдығын үзіндіден алу: $amount';
+  }
+
+  @override
+  String importSave(int count) {
+    return 'Белгіленгендерді сақтау: $count';
+  }
+
+  @override
+  String importDone(int count) {
+    return 'Дайын. Сақталған операциялар: $count';
+  }
+
+  @override
+  String get importClose => 'Операцияларға';
+
+  @override
+  String get errStatement =>
+      'Файлды оқу мүмкін болмады. Орыс тіліндегі Kaspi Gold PDF үзіндісі қажет';
+
+  @override
   String get errServer => 'Сервис уақытша жауап бермейді. Кейінірек көріңіз';
 
   @override

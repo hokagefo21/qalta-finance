@@ -16,9 +16,11 @@ import 'repositories/operations_repository.dart';
 import 'repositories/profile_repository.dart';
 import 'repositories/rates_repository.dart';
 import 'repositories/settings_repository.dart';
+import 'repositories/statement_repository.dart';
 import 'screens/setup_error_screen.dart';
 import 'services/messaging_service.dart';
 import 'services/rates_api.dart';
+import 'services/statement_file_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -58,6 +60,7 @@ Future<void> main() async {
       rates: RatesRepository(RatesApi(dio)),
       notifications: NotificationsRepository(messaging, firestore),
       settings: settings,
+      statements: const StatementRepository(StatementFileService()),
     ),
   );
 }
