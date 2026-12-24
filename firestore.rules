@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Всё, что не разрешено ниже, запрещено.
+    match /users/{uid} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      allow read, create, update: if isOwner();
+
+      match /accounts/{accountId} {
+        allow read, delete: if isOwner();
+        allow create, update: if isOwner()
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 30
+          && request.resource.data.kind in ['card', 'cash', 'deposit']
+          && request.resource.data.balance is int
+          && request.resource.data.balanceAt is timestamp;
+      }
+
+      match /operations/{operationId} {
+        allow read, delete: if isOwner();
+        allow create, update: if isOwner()
+          && request.resource.data.type in ['expense', 'income', 'transfer']
+          && request.resource.data.amount is int
+          && request.resource.data.amount > 0
+          && request.resource.data.accountId is string
+          && (request.resource.data.type != 'transfer'
+            || (request.resource.data.toAccountId is string
+              && request.resource.data.toAccountId
+                != request.resource.data.accountId))
+          && request.resource.data.date is timestamp
+          && request.resource.data.note is string
+          && request.resource.data.note.size() <= 80
+          && request.resource.data.source in ['manual', 'statement'];
+      }
+
+      match /goals/{goalId} {
+        allow read, delete: if isOwner();
+        allow create, update: if isOwner()
+          && request.resource.data.title is string
+          && request.resource.data.targetAmount is int
+          && request.resource.data.targetAmount > 0
+          && request.resource.data.savedAmount is int
+          && request.resource.data.savedAmount >= 0;
+      }
+    }
+  }
+}
