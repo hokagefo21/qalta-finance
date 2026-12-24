@@ -27,32 +27,33 @@ class AppColors extends ThemeExtension<AppColors> {
 
 /// Весь внешний вид собран здесь: новый дизайн меняет этот файл, а не экраны.
 abstract final class AppTheme {
-  /// Файл шрифта с этим именем подключён в pubspec.yaml.
+  /// Шрифты текста и заголовков. Файлы подключены в pubspec.yaml.
   static const _font = 'Onest';
-  static const _sun = Color(0xFFFFC93C);
-  static const _onSun = Color(0xFF0E2233);
+  static const _titleFont = 'Onest';
+  static const _sun = Color(0xFFC8F169);
+  static const _onSun = Color(0xFF0D261C);
 
   static final ThemeData light = _build(
     const ColorScheme(
       brightness: Brightness.light,
-      primary: Color(0xFF0B4F6C),
+      primary: Color(0xFF0B5D45),
       onPrimary: Colors.white,
-      secondary: Color(0xFF0B4F6C),
+      secondary: Color(0xFF0B5D45),
       onSecondary: Colors.white,
-      secondaryContainer: Color(0xFFD9E6ED),
-      onSecondaryContainer: Color(0xFF0E2233),
+      secondaryContainer: Color(0xFFD6E8DD),
+      onSecondaryContainer: Color(0xFF0D261C),
       error: Color(0xFFB3261E),
       onError: Colors.white,
       surface: Color(0xFFFFFFFF),
-      onSurface: Color(0xFF0E2233),
-      onSurfaceVariant: Color(0xFF4A6072),
-      outline: Color(0xFFC4D4DE),
-      outlineVariant: Color(0xFFC4D4DE),
+      onSurface: Color(0xFF0D261C),
+      onSurfaceVariant: Color(0xFF48645A),
+      outline: Color(0xFFC2D6CA),
+      outlineVariant: Color(0xFFC2D6CA),
     ),
-    background: const Color(0xFFEAF1F5),
+    background: const Color(0xFFEDF4EF),
     colors: const AppColors(
-      hero: Color(0xFF0B4F6C),
-      tint: Color(0xFFD9E6ED),
+      hero: Color(0xFF0B5D45),
+      tint: Color(0xFFD6E8DD),
       sun: _sun,
     ),
   );
@@ -60,24 +61,24 @@ abstract final class AppTheme {
   static final ThemeData dark = _build(
     const ColorScheme(
       brightness: Brightness.dark,
-      primary: Color(0xFF8FD0EC),
-      onPrimary: Color(0xFF0A1822),
-      secondary: Color(0xFF8FD0EC),
-      onSecondary: Color(0xFF0A1822),
-      secondaryContainer: Color(0xFF1E3A4B),
-      onSecondaryContainer: Color(0xFFEAF3F8),
+      primary: Color(0xFF8FE0BC),
+      onPrimary: Color(0xFF08170F),
+      secondary: Color(0xFF8FE0BC),
+      onSecondary: Color(0xFF08170F),
+      secondaryContainer: Color(0xFF1D3D30),
+      onSecondaryContainer: Color(0xFFE8F5EE),
       error: Color(0xFFFFB4AB),
-      onError: Color(0xFF0A1822),
-      surface: Color(0xFF132836),
-      onSurface: Color(0xFFEAF3F8),
-      onSurfaceVariant: Color(0xFFA3B8C6),
-      outline: Color(0xFF2B4859),
-      outlineVariant: Color(0xFF2B4859),
+      onError: Color(0xFF08170F),
+      surface: Color(0xFF12291F),
+      onSurface: Color(0xFFE8F5EE),
+      onSurfaceVariant: Color(0xFF9FBCAF),
+      outline: Color(0xFF2A4B3D),
+      outlineVariant: Color(0xFF2A4B3D),
     ),
-    background: const Color(0xFF0A1822),
+    background: const Color(0xFF08170F),
     colors: const AppColors(
-      hero: Color(0xFF0F4A63),
-      tint: Color(0xFF1E3A4B),
+      hero: Color(0xFF0E4B39),
+      tint: Color(0xFF1D3D30),
       sun: _sun,
     ),
   );
@@ -99,7 +100,7 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          fontFamily: _font,
+          fontFamily: _titleFont,
           fontSize: 26,
           fontWeight: FontWeight.w700,
           color: scheme.onSurface,
@@ -130,6 +131,16 @@ abstract final class AppTheme {
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: _sun,
         foregroundColor: _onSun,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: scheme.brightness == Brightness.light
+            ? scheme.onSurface
+            : scheme.surface,
+        contentTextStyle: const TextStyle(
+          fontFamily: _font,
+          color: Colors.white,
+        ),
+        actionTextColor: _sun,
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,
