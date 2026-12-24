@@ -97,13 +97,18 @@ class _AuthGateState extends State<_AuthGate> {
   bool _splashFinished = false;
 
   @override
-  Widget build(BuildContext context) => AnimatedSwitcher(
-    duration: const Duration(milliseconds: 350),
-    child: _splashFinished
-        ? const _SessionScreen()
-        : SplashScreen(
-            onFinished: () => setState(() => _splashFinished = true),
-          ),
+  Widget build(BuildContext context) => ColoredBox(
+    // Во время смены оба экрана полупрозрачны. Без зелёного фона под ними
+    // в тёмной теме мелькает почти чёрный кадр.
+    color: AppTheme.brand,
+    child: AnimatedSwitcher(
+      duration: const Duration(milliseconds: 350),
+      child: _splashFinished
+          ? const _SessionScreen()
+          : SplashScreen(
+              onFinished: () => setState(() => _splashFinished = true),
+            ),
+    ),
   );
 }
 

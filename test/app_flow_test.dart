@@ -14,6 +14,16 @@ import 'helpers/test_app.dart';
 
 Finder _field(String label) => find.widgetWithText(TextFormField, label);
 
+/// Зелёная составляющая цвета в левом верхнем углу экрана, от 0 до 255.
+Future<int> _cornerGreen(WidgetTester tester) async {
+  final layer = tester.binding.renderViews.first.debugLayer! as OffsetLayer;
+  final bytes = await tester.runAsync(() async {
+    final image = await layer.toImage(const Rect.fromLTWH(0, 0, 1, 1));
+    return image.toByteData();
+  });
+  return bytes!.getUint8(1);
+}
+
 void main() {
   setUpAll(() async {
     // Настоящий шрифт: у тестового другая ширина букв.
@@ -171,6 +181,29 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('после анимации в тёмной теме нет чёрного кадра', (tester) async {
+    await tester.pumpWidget(
+      await buildTestApp(
+        auth: MockFirebaseAuth(signedIn: true),
+        firestore: FakeFirebaseFirestore(),
+        prefs: {'themeMode': 'dark'},
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 1700));
+    await tester.pump();
+
+    // Зелёная составляющая угла экрана на каждом шаге перехода.
+    final greens = <int>[];
+    for (var step = 0; step < 9; step++) {
+      greens.add(await _cornerGreen(tester));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.pumpAndSettle();
+    final last = await _cornerGreen(tester);
+    expect(greens.first, greaterThan(last));
+    expect(greens, everyElement(greaterThanOrEqualTo(last)));
   });
 
   testWidgets('язык и тема восстанавливаются при запуске', (tester) async {
