@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Настройки Firebase каждый участник скачивает сам, см. README
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*adminsdk*.json
+node_modules/
+*-debug.log

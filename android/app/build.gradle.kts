@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Файл с настройками Firebase не хранится в репозитории, см. README.
+// Без него приложение соберётся, но покажет экран «Firebase не настроен».
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "kz.student.finance_tracker"
     compileSdk = flutter.compileSdkVersion
