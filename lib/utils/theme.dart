@@ -165,6 +165,16 @@ abstract final class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,
         indicatorColor: colors.tint,
+        // Мельче обычного: «Операциялар» должно помещаться в одну строку.
+        labelTextStyle: WidgetStatePropertyAll(
+          TextStyle(
+            fontFamily: _font,
+            fontSize: 10.5,
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0,
+            color: scheme.onSurface,
+          ),
+        ),
       ),
     );
   }

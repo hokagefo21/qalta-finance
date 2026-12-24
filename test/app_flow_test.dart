@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:finance_tracker/repositories/auth_repository.dart';
 import 'package:finance_tracker/screens/splash_screen.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +15,14 @@ import 'helpers/test_app.dart';
 Finder _field(String label) => find.widgetWithText(TextFormField, label);
 
 void main() {
+  setUpAll(() async {
+    // Настоящий шрифт: у тестового другая ширина букв.
+    final font = File('assets/fonts/GolosText.ttf').readAsBytesSync();
+    final loader = FontLoader('Golos Text')
+      ..addFont(Future.value(ByteData.sublistView(font)));
+    await loader.load();
+  });
+
   testWidgets('регистрация, операция, правка, удаление, выход', (tester) async {
     final firestore = FakeFirebaseFirestore();
     await tester.pumpWidget(
@@ -173,5 +185,45 @@ void main() {
     expect(find.widgetWithText(FilledButton, 'Sign in'), findsOneWidget);
     final context = tester.element(find.byType(Form));
     expect(Theme.of(context).brightness, Brightness.dark);
+  });
+
+  testWidgets('подписи вкладок помещаются в одну строку на узком экране', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(360, 760)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final locale in ['kk', 'ru', 'en']) {
+      await tester.pumpWidget(
+        KeyedSubtree(
+          key: ValueKey(locale),
+          child: await buildTestApp(
+            auth: MockFirebaseAuth(signedIn: true),
+            firestore: FakeFirebaseFirestore(),
+            prefs: {'locale': locale},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final labels = find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.byType(RichText),
+      );
+      for (final element in labels.evaluate()) {
+        final text = element.renderObject! as RenderParagraph;
+        // Значки тоже рисуются текстом, но они не переносятся.
+        final length = text.text.toPlainText().length;
+        if (length < 2) continue;
+        final lines = text.getBoxesForSelection(
+          TextSelection(baseOffset: 0, extentOffset: length),
+        );
+        expect(
+          lines.map((box) => box.top).toSet(),
+          hasLength(1),
+          reason: '$locale: ${text.text.toPlainText()}',
+        );
+      }
+    }
   });
 }

@@ -12,7 +12,8 @@ if (file("google-services.json").exists()) {
 
 android {
     namespace = "kz.student.finance_tracker"
-    compileSdk = flutter.compileSdkVersion
+    // Этого требует flutter_local_notifications. Android Studio скачает сама.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
