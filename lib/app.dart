@@ -18,6 +18,7 @@ import 'repositories/rates_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/splash_screen.dart';
 import 'utils/app_config.dart';
 import 'utils/theme.dart';
 
@@ -75,9 +76,31 @@ class FinanceApp extends StatelessWidget {
   );
 }
 
-/// Показывает вход или главный экран в зависимости от сессии.
-class _AuthGate extends StatelessWidget {
+/// Сначала анимация логотипа, затем вход или главный экран.
+class _AuthGate extends StatefulWidget {
   const _AuthGate();
+
+  @override
+  State<_AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<_AuthGate> {
+  bool _splashFinished = false;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: const Duration(milliseconds: 350),
+    child: _splashFinished
+        ? const _SessionScreen()
+        : SplashScreen(
+            onFinished: () => setState(() => _splashFinished = true),
+          ),
+  );
+}
+
+/// Показывает вход или главный экран в зависимости от сессии.
+class _SessionScreen extends StatelessWidget {
+  const _SessionScreen();
 
   @override
   Widget build(BuildContext context) => BlocBuilder<AuthCubit, AuthState>(

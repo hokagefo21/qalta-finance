@@ -30,8 +30,11 @@ abstract final class AppTheme {
   /// Шрифты текста и заголовков. Файлы подключены в pubspec.yaml.
   static const _font = 'Golos Text';
   static const _titleFont = 'Montserrat';
-  static const _sun = Color(0xFFC8F169);
-  static const _onSun = Color(0xFF0D261C);
+
+  /// Цвета логотипа, одинаковые в обеих темах.
+  static const brand = Color(0xFF0B5D45);
+  static const sun = Color(0xFFC8F169);
+  static const onSun = Color(0xFF0D261C);
 
   static final ThemeData light = _build(
     const ColorScheme(
@@ -54,7 +57,7 @@ abstract final class AppTheme {
     colors: const AppColors(
       hero: Color(0xFF0B5D45),
       tint: Color(0xFFD6E8DD),
-      sun: _sun,
+      sun: sun,
     ),
   );
 
@@ -79,7 +82,7 @@ abstract final class AppTheme {
     colors: const AppColors(
       hero: Color(0xFF0E4B39),
       tint: Color(0xFF1D3D30),
-      sun: _sun,
+      sun: sun,
     ),
   );
 
@@ -146,8 +149,8 @@ abstract final class AppTheme {
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: _sun,
-        foregroundColor: _onSun,
+        backgroundColor: sun,
+        foregroundColor: onSun,
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: scheme.brightness == Brightness.light
@@ -157,7 +160,7 @@ abstract final class AppTheme {
           fontFamily: _font,
           color: Colors.white,
         ),
-        actionTextColor: _sun,
+        actionTextColor: sun,
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,

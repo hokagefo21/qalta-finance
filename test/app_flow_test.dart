@@ -1,5 +1,6 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:finance_tracker/repositories/auth_repository.dart';
+import 'package:finance_tracker/screens/splash_screen.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -129,6 +130,35 @@ void main() {
     await tester.tap(find.text('Повторить'));
     await tester.pumpAndSettle();
     expect(find.text('500,00'), findsOneWidget);
+  });
+
+  testWidgets('анимация логотипа идёт один раз перед входом', (tester) async {
+    await tester.pumpWidget(
+      await buildTestApp(
+        auth: MockFirebaseAuth(),
+        firestore: FakeFirebaseFirestore(),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 1000));
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(find.text('Войти'), findsNothing);
+
+    await tester.pumpAndSettle();
+    expect(find.byType(SplashScreen), findsNothing);
+    expect(find.text('Войти'), findsOneWidget);
+  });
+
+  testWidgets('вошедший пользователь после анимации видит «Обзор»', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      await buildTestApp(
+        auth: MockFirebaseAuth(signedIn: true),
+        firestore: FakeFirebaseFirestore(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
   });
 
   testWidgets('язык и тема восстанавливаются при запуске', (tester) async {
