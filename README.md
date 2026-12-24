@@ -34,8 +34,8 @@ Flutter 3.50, Dart 3.14, flutter_bloc (Cubit), Firebase Authentication, Cloud Fi
 1. Установите [Android Studio](https://developer.android.com/studio) и [Flutter](https://docs.flutter.dev/get-started/install/windows/mobile). Нужен Flutter 3.50.4 или новее. Если он уже стоит, выполните `flutter upgrade`.
 2. В Android Studio откройте Settings → Plugins и установите плагин Flutter.
 3. В терминале выполните `flutter doctor`. Если он просит принять лицензии, выполните `flutter doctor --android-licenses`.
-4. Скачайте проект: File → New → Project from Version Control, адрес `https://github.com/hokagefo21/qalta-finance`. Выберите папку без кириллицы и пробелов в пути, например `C:\dev\qalta-finance`: иначе сборка Android может не пройти.
-5. Положите файл `google-services.json` в папку `android\app`. Имя должно быть точно таким, без « (1)».
+4. Скачайте проект: File → New → Project from Version Control, адрес `https://github.com/hokagefo21/qalta-finance`. Выберите папку без кириллицы и пробелов в пути, например `C:\dev\qalta-finance`: иначе сборка Android может не пройти. Если у вас ZIP-архив с исходным кодом, распакуйте его в такую папку и откройте её через File → Open.
+5. В ZIP-архиве для сдачи файл `google-services.json` уже лежит в папке `android\app`, этот шаг пропустите. В репозитории его нет: возьмите файл у авторов проекта или создайте свой по разделу «Настройка Firebase» и положите в `android\app`. Имя должно быть точно таким, без « (1)».
 6. В Device Manager создайте эмулятор, например Pixel, с образом **Google Play**: без сервисов Google не придут push-уведомления. Запустите его.
 7. Откройте терминал в папке проекта и выполните:
 
@@ -65,7 +65,7 @@ flutter run
 ### Настройка Firebase
 
 1. В [консоли Firebase](https://console.firebase.google.com) добавьте Android-приложение с пакетом `kz.student.finance_tracker`.
-2. Скачайте `google-services.json` и положите в `android/app/`. В репозиторий файл не попадает. Без него приложение покажет «Firebase не настроен».
+2. Скачайте `google-services.json` и положите в `android/app/`. В репозиторий файл не попадает, в ZIP-архиве для сдачи он есть. Без него приложение покажет «Firebase не настроен».
 3. В Authentication включите способ входа Email/Password.
 4. Создайте базу Firestore (Standard, `(default)`, Production mode).
 5. Вставьте содержимое [firestore.rules](firestore.rules) на вкладку Rules и нажмите Publish.
@@ -138,5 +138,3 @@ cd test/rules && npm install && npm test   # правила Firestore, нужн�
 - [Документация Flutter](https://docs.flutter.dev), [документация Firebase](https://firebase.google.com/docs), [документация bloc](https://bloclibrary.dev).
 - Шрифты [Montserrat](https://fonts.google.com/specimen/Montserrat) и [Golos Text](https://fonts.google.com/specimen/Golos+Text), лицензия SIL OFL, тексты лежат в `assets/fonts`.
 - Claude Code (Anthropic): код, тесты и этот README написаны с его помощью.
-#   q a l t a f i n a n c e _ a p p  
- 
