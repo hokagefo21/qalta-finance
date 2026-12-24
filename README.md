@@ -6,7 +6,7 @@
 
 Приложение помогает вести учёт денег в тенге: карты, наличные и депозиты, расходы, доходы и переводы между своими счетами.
 
-![Экраны первого этапа](docs/screens-stage1.png)
+![Экраны приложения](docs/screens.png)
 
 ## Функции
 
@@ -16,14 +16,17 @@
 - счета с остатком;
 - операции: создание, просмотр, изменение, удаление с возвратом;
 - итоги месяца, фильтр по типу и категории;
+- цели накопления: создание, пополнение, изменение, удаление;
+- профиль: имя и лимит трат на месяц, остаток лимита на «Обзоре»;
+- справочные курсы доллара, евро и рубля к тенге;
 - казахский, русский и английский языки, светлая и тёмная тема, смена без перезапуска;
 - язык, тема и фильтр сохраняются на телефоне.
 
-Ещё предстоит: цели, лимит месяца и редактирование профиля, курсы валют (Retrofit и Dio), push-уведомления (FCM), загрузка выписки Kaspi Gold, своя иконка.
+Ещё предстоит: push-уведомления (FCM) и загрузка выписки Kaspi Gold.
 
 ## Стек
 
-Flutter 3.50, Dart 3.14, flutter_bloc (Cubit), Firebase Authentication, Cloud Firestore, shared_preferences, flutter_localizations и intl. Пакеты dio, retrofit и firebase_messaging подключены для следующих этапов.
+Flutter 3.50, Dart 3.14, flutter_bloc (Cubit), Firebase Authentication, Cloud Firestore, Retrofit и Dio, shared_preferences, flutter_localizations и intl. Пакет firebase_messaging подключён для следующего этапа.
 
 ## Запуск
 
@@ -35,6 +38,12 @@ Flutter 3.50, Dart 3.14, flutter_bloc (Cubit), Firebase Authentication, Cloud Fi
 flutter pub get
 flutter run
 ```
+
+После изменения `RatesApi` или `RatesDto` пересоздайте файлы `*.g.dart`: `dart run build_runner build`.
+
+### Курсы валют
+
+Запрос `GET https://open.er-api.com/v6/latest/USD`, ключ не нужен. [Условия](https://www.exchangerate-api.com/docs/free) требуют ссылку на источник, она есть в карточке курсов. Данные обновляются раз в сутки.
 
 ### Настройка Firebase
 
@@ -53,8 +62,9 @@ lib/
   screens/       экраны: только показ и ввод
   widgets/       переиспользуемые части экранов
   cubit/         состояние и логика экранов
-  repositories/  работа с Firebase и SharedPreferences
-  models/        Operation, Account, AppUser
+  repositories/  работа с Firebase, курсами и SharedPreferences
+  services/      описание запроса курсов (Retrofit)
+  models/        Operation, Account, Goal, UserProfile, RatesDto и другие
   utils/         тема, ошибки, проверки ввода, формат денег
   l10n/          переводы (app_ru.arb, app_kk.arb, app_en.arb)
 ```
@@ -68,7 +78,8 @@ lib/
 - **Почему `WriteBatch`.** Операция и остаток записываются вместе или не записываются совсем.
 - **Почему `FieldValue.increment`.** Сложение идёт на сервере, записи с двух телефонов не затирают друг друга.
 - **Зачем `balanceAt`.** Это момент, когда пользователь указал остаток. Более ранние операции в нём уже учтены и второй раз его не меняют.
-- **Ошибки.** Репозитории переводят коды Firebase в `AppError`, экран показывает понятный текст на выбранном языке.
+- **Зачем `RatesDto` и `ExchangeRates`.** Первый повторяет ответ сервиса, второй содержит то, что нужно экрану. Если сервис сменится, экран не изменится.
+- **Ошибки.** Репозитории переводят ошибки Firebase и Dio в `AppError`, экран показывает понятный текст на выбранном языке.
 
 ### Данные в Firestore
 
@@ -77,6 +88,7 @@ users/{uid}                          email, displayName, monthlyLimit
 users/{uid}/accounts/{accountId}     name, kind, balance, balanceAt
 users/{uid}/operations/{operationId} type, amount, accountId, toAccountId,
                                      category, date, note, source
+users/{uid}/goals/{goalId}           title, targetAmount, savedAmount, deadline
 ```
 
 Читать и менять данные может только их владелец.
@@ -94,6 +106,7 @@ cd test/rules && npm install && npm test   # правила Firestore, нужн�
 
 - Суммы только в целых тенге.
 - Счёт нельзя удалить.
+- Пополнение цели не меняет остатки счетов.
 - Если в один день исправить остаток вручную, а потом изменить операцию этого же дня, остаток нужно сверить.
 - Без интернета запись сохраняется на телефоне и отправляется позже; войти и зарегистрироваться без интернета нельзя.
 - Казахский перевод должен проверить носитель языка.
