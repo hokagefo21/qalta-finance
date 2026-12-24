@@ -27,6 +27,8 @@ class AppColors extends ThemeExtension<AppColors> {
 
 /// Весь внешний вид собран здесь: новый дизайн меняет этот файл, а не экраны.
 abstract final class AppTheme {
+  /// Файл шрифта с этим именем подключён в pubspec.yaml.
+  static const _font = 'Onest';
   static const _sun = Color(0xFFFFC93C);
   static const _onSun = Color(0xFF0E2233);
 
@@ -88,7 +90,7 @@ abstract final class AppTheme {
     final radius = BorderRadius.circular(14);
     return ThemeData(
       colorScheme: scheme,
-      fontFamily: 'Onest',
+      fontFamily: _font,
       scaffoldBackgroundColor: background,
       extensions: [colors],
       appBarTheme: AppBarThemeData(
@@ -97,7 +99,7 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          fontFamily: 'Onest',
+          fontFamily: _font,
           fontSize: 26,
           fontWeight: FontWeight.w700,
           color: scheme.onSurface,
