@@ -119,6 +119,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noFiltered => 'С этим фильтром записей нет';
 
   @override
+  String get add => 'Добавить';
+
+  @override
   String get addOperation => 'Добавить операцию';
 
   @override
@@ -223,6 +226,105 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get catOtherIncome => 'Другой доход';
+
+  @override
+  String get tabGoals => 'Цели';
+
+  @override
+  String get rates => 'Курсы к тенге';
+
+  @override
+  String get ratesEmpty => 'Сервис не прислал курсы';
+
+  @override
+  String ratesDate(String date) {
+    return 'Обновлено $date';
+  }
+
+  @override
+  String limitLeft(String amount) {
+    return 'До лимита $amount';
+  }
+
+  @override
+  String limitOver(String amount) {
+    return 'Лимит превышен на $amount';
+  }
+
+  @override
+  String get name => 'Имя';
+
+  @override
+  String get nameEmpty => 'Имя не указано';
+
+  @override
+  String get monthlyLimit => 'Лимит трат на месяц, ₸';
+
+  @override
+  String get limitHint => '0, если лимит не нужен';
+
+  @override
+  String get limitNone => 'Лимит на месяц не задан';
+
+  @override
+  String limitValue(String amount) {
+    return 'Лимит на месяц: $amount';
+  }
+
+  @override
+  String get editProfile => 'Изменить профиль';
+
+  @override
+  String get noGoals => 'Поставьте цель, например на ноутбук или поездку';
+
+  @override
+  String get newGoal => 'Новая цель';
+
+  @override
+  String get editGoal => 'Изменить цель';
+
+  @override
+  String get goalTitle => 'На что копите';
+
+  @override
+  String get goalTarget => 'Нужная сумма, ₸';
+
+  @override
+  String get goalSaved => 'Уже накоплено, ₸';
+
+  @override
+  String goalProgress(String saved, String target) {
+    return '$saved из $target';
+  }
+
+  @override
+  String get goalDone => 'Цель достигнута';
+
+  @override
+  String goalUntil(String date) {
+    return 'До $date';
+  }
+
+  @override
+  String get deadline => 'Срок';
+
+  @override
+  String get noDeadline => 'Без срока';
+
+  @override
+  String get clearDeadline => 'Убрать срок';
+
+  @override
+  String get topUp => 'Пополнить';
+
+  @override
+  String get topUpHint => 'Остатки счетов не изменятся';
+
+  @override
+  String get deleteGoalQuestion => 'Удалить цель? Вернуть её не получится';
+
+  @override
+  String get errServer => 'Сервис временно не отвечает. Попробуйте позже';
 
   @override
   String get invalidEmail => 'Введите email в виде name@mail.kz';

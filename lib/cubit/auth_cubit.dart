@@ -38,14 +38,7 @@ class AuthCubit extends Cubit<AuthState> {
   late final StreamSubscription<AppUser?> _subscription;
 
   /// Возвращает ошибку, если выйти не получилось.
-  Future<AppErrorType?> signOut() async {
-    try {
-      await _repository.signOut();
-      return null;
-    } on AppError catch (error) {
-      return error.type;
-    }
-  }
+  Future<AppErrorType?> signOut() => errorOf(_repository.signOut);
 
   @override
   Future<void> close() {

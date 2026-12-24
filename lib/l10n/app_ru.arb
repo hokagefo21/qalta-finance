@@ -36,6 +36,7 @@
   "editOperation": "Изменить операцию",
   "noOperations": "За этот месяц записей нет",
   "noFiltered": "С этим фильтром записей нет",
+  "add": "Добавить",
   "addOperation": "Добавить операцию",
   "operationDeleted": "Операция удалена",
   "undo": "Вернуть",
@@ -71,6 +72,80 @@
   "catSalary": "Зарплата",
   "catScholarship": "Стипендия",
   "catOtherIncome": "Другой доход",
+  "tabGoals": "Цели",
+  "rates": "Курсы к тенге",
+  "ratesEmpty": "Сервис не прислал курсы",
+  "ratesDate": "Обновлено {date}",
+  "@ratesDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "limitLeft": "До лимита {amount}",
+  "@limitLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "limitOver": "Лимит превышен на {amount}",
+  "@limitOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "name": "Имя",
+  "nameEmpty": "Имя не указано",
+  "monthlyLimit": "Лимит трат на месяц, ₸",
+  "limitHint": "0, если лимит не нужен",
+  "limitNone": "Лимит на месяц не задан",
+  "limitValue": "Лимит на месяц: {amount}",
+  "@limitValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "editProfile": "Изменить профиль",
+  "noGoals": "Поставьте цель, например на ноутбук или поездку",
+  "newGoal": "Новая цель",
+  "editGoal": "Изменить цель",
+  "goalTitle": "На что копите",
+  "goalTarget": "Нужная сумма, ₸",
+  "goalSaved": "Уже накоплено, ₸",
+  "goalProgress": "{saved} из {target}",
+  "@goalProgress": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDone": "Цель достигнута",
+  "goalUntil": "До {date}",
+  "@goalUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deadline": "Срок",
+  "noDeadline": "Без срока",
+  "clearDeadline": "Убрать срок",
+  "topUp": "Пополнить",
+  "topUpHint": "Остатки счетов не изменятся",
+  "deleteGoalQuestion": "Удалить цель? Вернуть её не получится",
+  "errServer": "Сервис временно не отвечает. Попробуйте позже",
   "invalidEmail": "Введите email в виде name@mail.kz",
   "passwordShort": "Нужно не меньше 6 символов",
   "passwordMismatch": "Пароли не совпадают",

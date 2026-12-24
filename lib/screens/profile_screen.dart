@@ -2,10 +2,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../cubit/auth_cubit.dart';
+import '../cubit/data_status.dart';
+import '../cubit/profile_cubit.dart';
 import '../cubit/settings_cubit.dart';
 import '../l10n/app_localizations.dart';
 import '../models/app_user.dart';
 import '../utils/app_error.dart';
+import '../utils/money_format.dart';
+import '../widgets/state_view.dart';
+import 'profile_dialog.dart';
 
 /// Email, язык, тема и выход.
 class ProfileScreen extends StatelessWidget {
@@ -33,12 +38,7 @@ class ProfileScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.person_outline),
-              title: Text(user.email),
-            ),
-          ),
+          Card(child: _ProfileCard(email: user.email)),
           const SizedBox(height: 24),
           DropdownButtonFormField<String>(
             initialValue: settings.state.locale.languageCode,
@@ -77,6 +77,46 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Имя, email и лимит с переходом к правке.
+class _ProfileCard extends StatelessWidget {
+  const _ProfileCard({required this.email});
+
+  final String email;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        final ProfileState(:status, :profile, :error) = state;
+        final limit = profile.monthlyLimit;
+        return switch (status) {
+          DataStatus.loading => const LinearProgressIndicator(),
+          DataStatus.failure => StateView(
+            icon: Icons.cloud_off,
+            text: error!.text(l10n),
+            actionLabel: l10n.retry,
+            onAction: context.read<ProfileCubit>().load,
+          ),
+          DataStatus.success => ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: Text(profile.name.isEmpty ? l10n.nameEmpty : profile.name),
+            subtitle: Text(
+              '$email\n${limit == 0 ? l10n.limitNone : l10n.limitValue(formatMoney(limit, l10n.localeName))}',
+            ),
+            isThreeLine: true,
+            trailing: IconButton(
+              tooltip: l10n.editProfile,
+              onPressed: () => showProfileDialog(context),
+              icon: const Icon(Icons.edit_outlined),
+            ),
+          ),
+        };
+      },
     );
   }
 }

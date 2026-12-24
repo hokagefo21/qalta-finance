@@ -57,16 +57,11 @@ class AccountsCubit extends Cubit<AccountsState> {
 
   /// Создаёт счёт, если у него ещё нет id, иначе изменяет.
   /// Возвращает ошибку или null, если всё сохранилось.
-  Future<AppErrorType?> save(Account account) async {
-    try {
-      await (account.id.isEmpty
-          ? _repository.add(_uid, account)
-          : _repository.update(_uid, account));
-      return null;
-    } on AppError catch (error) {
-      return error.type;
-    }
-  }
+  Future<AppErrorType?> save(Account account) => errorOf(
+    () => account.id.isEmpty
+        ? _repository.add(_uid, account)
+        : _repository.update(_uid, account),
+  );
 
   @override
   Future<void> close() {

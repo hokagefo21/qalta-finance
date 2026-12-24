@@ -9,12 +9,6 @@ void main() {
     expect(Validators.email(''), isFalse);
   });
 
-  test('сумма больше нуля', () {
-    expect(Validators.amount('1500'), isTrue);
-    expect(Validators.amount('0'), isFalse);
-    expect(Validators.amount(''), isFalse);
-  });
-
   test('остаток может быть нулевым и отрицательным', () {
     expect(Validators.balance('0'), isTrue);
     expect(Validators.balance('-200'), isTrue);

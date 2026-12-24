@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,9 +8,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'repositories/accounts_repository.dart';
 import 'repositories/auth_repository.dart';
+import 'repositories/goals_repository.dart';
 import 'repositories/operations_repository.dart';
+import 'repositories/profile_repository.dart';
+import 'repositories/rates_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'screens/setup_error_screen.dart';
+import 'services/rates_api.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,11 +28,20 @@ Future<void> main() async {
     return;
   }
   final firestore = FirebaseFirestore.instance;
+  final dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+    ),
+  );
   runApp(
     FinanceApp(
       auth: AuthRepository(FirebaseAuth.instance, firestore),
       accounts: AccountsRepository(firestore),
       operations: OperationsRepository(firestore),
+      goals: GoalsRepository(firestore),
+      profile: ProfileRepository(firestore),
+      rates: RatesRepository(RatesApi(dio)),
       settings: settings,
     ),
   );

@@ -67,11 +67,6 @@ dev_dependencies:
   mocktail: ^1.0.5
   fake_cloud_firestore: ^4.5.0
   firebase_auth_mocks: ^0.16.0
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
 flutter:
   uses-material-design: true
   generate: true
@@ -79,3 +74,11 @@ flutter:
     - family: Onest
       fonts:
         - asset: assets/fonts/Onest.ttf
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/app_icon.png
+  adaptive_icon_background: "#0B5D45"
+  adaptive_icon_foreground: assets/icon/app_icon_foreground.png
+  adaptive_icon_foreground_inset: 0

@@ -111,17 +111,8 @@ class OperationsCubit extends Cubit<OperationsState> {
   }
 
   /// Возвращает только что удалённую операцию на место.
-  Future<AppErrorType?> restore(
-    Operation operation,
-    List<Account> accounts,
-  ) async {
-    try {
-      await _repository.add(_uid, operation, accounts);
-      return null;
-    } on AppError catch (error) {
-      return error.type;
-    }
-  }
+  Future<AppErrorType?> restore(Operation operation, List<Account> accounts) =>
+      errorOf(() => _repository.add(_uid, operation, accounts));
 
   String get _savedFilter =>
       _settings.operationFilter ?? OperationsState.allFilter;

@@ -3,12 +3,18 @@ import 'package:material_ui/material_ui.dart';
 
 import 'cubit/accounts_cubit.dart';
 import 'cubit/auth_cubit.dart';
+import 'cubit/goals_cubit.dart';
 import 'cubit/operations_cubit.dart';
+import 'cubit/profile_cubit.dart';
+import 'cubit/rates_cubit.dart';
 import 'cubit/settings_cubit.dart';
 import 'l10n/app_localizations.dart';
 import 'repositories/accounts_repository.dart';
 import 'repositories/auth_repository.dart';
+import 'repositories/goals_repository.dart';
 import 'repositories/operations_repository.dart';
+import 'repositories/profile_repository.dart';
+import 'repositories/rates_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
@@ -21,6 +27,9 @@ class FinanceApp extends StatelessWidget {
     required this.auth,
     required this.accounts,
     required this.operations,
+    required this.goals,
+    required this.profile,
+    required this.rates,
     required this.settings,
     super.key,
   });
@@ -28,6 +37,9 @@ class FinanceApp extends StatelessWidget {
   final AuthRepository auth;
   final AccountsRepository accounts;
   final OperationsRepository operations;
+  final GoalsRepository goals;
+  final ProfileRepository profile;
+  final RatesRepository rates;
   final SettingsRepository settings;
 
   @override
@@ -36,6 +48,9 @@ class FinanceApp extends StatelessWidget {
       RepositoryProvider.value(value: auth),
       RepositoryProvider.value(value: accounts),
       RepositoryProvider.value(value: operations),
+      RepositoryProvider.value(value: goals),
+      RepositoryProvider.value(value: profile),
+      RepositoryProvider.value(value: rates),
       RepositoryProvider.value(value: settings),
     ],
     child: MultiBlocProvider(
@@ -86,6 +101,17 @@ class _AuthGate extends StatelessWidget {
               context.read<SettingsRepository>(),
               user.uid,
             ),
+          ),
+          BlocProvider(
+            create: (context) =>
+                GoalsCubit(context.read<GoalsRepository>(), user.uid),
+          ),
+          BlocProvider(
+            create: (context) =>
+                ProfileCubit(context.read<ProfileRepository>(), user.uid),
+          ),
+          BlocProvider(
+            create: (context) => RatesCubit(context.read<RatesRepository>()),
           ),
         ],
         child: HomeScreen(user: user),

@@ -118,6 +118,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noFiltered => 'Nothing matches this filter';
 
   @override
+  String get add => 'Add';
+
+  @override
   String get addOperation => 'Add operation';
 
   @override
@@ -222,6 +225,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catOtherIncome => 'Other income';
+
+  @override
+  String get tabGoals => 'Goals';
+
+  @override
+  String get rates => 'Rates to tenge';
+
+  @override
+  String get ratesEmpty => 'The service returned no rates';
+
+  @override
+  String ratesDate(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String limitLeft(String amount) {
+    return '$amount left in the limit';
+  }
+
+  @override
+  String limitOver(String amount) {
+    return 'Over the limit by $amount';
+  }
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get nameEmpty => 'No name yet';
+
+  @override
+  String get monthlyLimit => 'Monthly spending limit, ₸';
+
+  @override
+  String get limitHint => '0 for no limit';
+
+  @override
+  String get limitNone => 'No monthly limit';
+
+  @override
+  String limitValue(String amount) {
+    return 'Monthly limit: $amount';
+  }
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get noGoals => 'Set a goal, such as a laptop or a trip';
+
+  @override
+  String get newGoal => 'New goal';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get goalTitle => 'What are you saving for';
+
+  @override
+  String get goalTarget => 'Target amount, ₸';
+
+  @override
+  String get goalSaved => 'Saved so far, ₸';
+
+  @override
+  String goalProgress(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String get goalDone => 'Goal reached';
+
+  @override
+  String goalUntil(String date) {
+    return 'By $date';
+  }
+
+  @override
+  String get deadline => 'Deadline';
+
+  @override
+  String get noDeadline => 'No deadline';
+
+  @override
+  String get clearDeadline => 'Remove deadline';
+
+  @override
+  String get topUp => 'Add money';
+
+  @override
+  String get topUpHint => 'Account balances will not change';
+
+  @override
+  String get deleteGoalQuestion => 'Delete this goal? This cannot be undone';
+
+  @override
+  String get errServer => 'The service is not responding. Try later';
 
   @override
   String get invalidEmail => 'Enter an email like name@mail.kz';

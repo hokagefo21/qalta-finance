@@ -4,12 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import '../cubit/accounts_cubit.dart';
 import '../cubit/data_status.dart';
 import '../cubit/operations_cubit.dart';
+import '../cubit/profile_cubit.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/app_error.dart';
 import '../utils/money_format.dart';
 import '../utils/theme.dart';
 import '../widgets/labels.dart';
 import '../widgets/month_switcher.dart';
+import '../widgets/progress_bar.dart';
+import '../widgets/rates_card.dart';
 import '../widgets/state_view.dart';
 import 'account_dialog.dart';
 
@@ -89,6 +92,8 @@ class _Content extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: 24),
+        const RatesCard(),
       ],
     );
   }
@@ -154,11 +159,16 @@ class _MonthSummary extends StatelessWidget {
                   actionLabel: l10n.retry,
                   onAction: cubit.retry,
                 ),
-                DataStatus.success => Row(
+                DataStatus.success => Column(
                   children: [
-                    Expanded(child: _Figure(l10n.spent, state.spent)),
-                    const SizedBox(width: 12),
-                    Expanded(child: _Figure(l10n.earned, state.earned)),
+                    Row(
+                      children: [
+                        Expanded(child: _Figure(l10n.spent, state.spent)),
+                        const SizedBox(width: 12),
+                        Expanded(child: _Figure(l10n.earned, state.earned)),
+                      ],
+                    ),
+                    _LimitBar(spent: state.spent),
                   ],
                 ),
               },
@@ -166,6 +176,41 @@ class _MonthSummary extends StatelessWidget {
           );
         },
       );
+}
+
+/// Сколько осталось до лимита месяца. Без лимита ничего не показывает.
+class _LimitBar extends StatelessWidget {
+  const _LimitBar({required this.spent});
+
+  final int spent;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final limit = context.watch<ProfileCubit>().state.profile.monthlyLimit;
+    if (limit == 0) return const SizedBox.shrink();
+    final left = limit - spent;
+    final isOver = left < 0;
+    final amount = formatMoney(left.abs(), l10n.localeName);
+    final error = Theme.of(context).colorScheme.error;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Text(
+            isOver ? l10n.limitOver(amount) : l10n.limitLeft(amount),
+            style: isOver ? TextStyle(color: error) : null,
+          ),
+          ProgressBar(
+            value: isOver ? 1 : spent / limit,
+            color: isOver ? error : null,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Figure extends StatelessWidget {

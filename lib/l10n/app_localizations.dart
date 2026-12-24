@@ -313,6 +313,12 @@ abstract class AppLocalizations {
   /// **'С этим фильтром записей нет'**
   String get noFiltered;
 
+  /// No description provided for @add.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить'**
+  String get add;
+
   /// No description provided for @addOperation.
   ///
   /// In ru, this message translates to:
@@ -522,6 +528,180 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Другой доход'**
   String get catOtherIncome;
+
+  /// No description provided for @tabGoals.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цели'**
+  String get tabGoals;
+
+  /// No description provided for @rates.
+  ///
+  /// In ru, this message translates to:
+  /// **'Курсы к тенге'**
+  String get rates;
+
+  /// No description provided for @ratesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сервис не прислал курсы'**
+  String get ratesEmpty;
+
+  /// No description provided for @ratesDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновлено {date}'**
+  String ratesDate(String date);
+
+  /// No description provided for @limitLeft.
+  ///
+  /// In ru, this message translates to:
+  /// **'До лимита {amount}'**
+  String limitLeft(String amount);
+
+  /// No description provided for @limitOver.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит превышен на {amount}'**
+  String limitOver(String amount);
+
+  /// No description provided for @name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя'**
+  String get name;
+
+  /// No description provided for @nameEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя не указано'**
+  String get nameEmpty;
+
+  /// No description provided for @monthlyLimit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит трат на месяц, ₸'**
+  String get monthlyLimit;
+
+  /// No description provided for @limitHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'0, если лимит не нужен'**
+  String get limitHint;
+
+  /// No description provided for @limitNone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит на месяц не задан'**
+  String get limitNone;
+
+  /// No description provided for @limitValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лимит на месяц: {amount}'**
+  String limitValue(String amount);
+
+  /// No description provided for @editProfile.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить профиль'**
+  String get editProfile;
+
+  /// No description provided for @noGoals.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поставьте цель, например на ноутбук или поездку'**
+  String get noGoals;
+
+  /// No description provided for @newGoal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая цель'**
+  String get newGoal;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить цель'**
+  String get editGoal;
+
+  /// No description provided for @goalTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'На что копите'**
+  String get goalTitle;
+
+  /// No description provided for @goalTarget.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нужная сумма, ₸'**
+  String get goalTarget;
+
+  /// No description provided for @goalSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уже накоплено, ₸'**
+  String get goalSaved;
+
+  /// No description provided for @goalProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'{saved} из {target}'**
+  String goalProgress(String saved, String target);
+
+  /// No description provided for @goalDone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цель достигнута'**
+  String get goalDone;
+
+  /// No description provided for @goalUntil.
+  ///
+  /// In ru, this message translates to:
+  /// **'До {date}'**
+  String goalUntil(String date);
+
+  /// No description provided for @deadline.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок'**
+  String get deadline;
+
+  /// No description provided for @noDeadline.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без срока'**
+  String get noDeadline;
+
+  /// No description provided for @clearDeadline.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать срок'**
+  String get clearDeadline;
+
+  /// No description provided for @topUp.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пополнить'**
+  String get topUp;
+
+  /// No description provided for @topUpHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Остатки счетов не изменятся'**
+  String get topUpHint;
+
+  /// No description provided for @deleteGoalQuestion.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить цель? Вернуть её не получится'**
+  String get deleteGoalQuestion;
+
+  /// No description provided for @errServer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сервис временно не отвечает. Попробуйте позже'**
+  String get errServer;
 
   /// No description provided for @invalidEmail.
   ///

@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../models/app_user.dart';
+import 'goals_screen.dart';
+import 'operation_form_screen.dart';
 import 'operations_screen.dart';
 import 'overview_screen.dart';
 import 'profile_screen.dart';
@@ -20,21 +22,34 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
 
+  /// Место кнопки «+» в панели. Это не вкладка: она открывает форму.
+  static const _addPosition = 2;
+
+  void _onSelected(int position) {
+    if (position == _addPosition) {
+      openOperationForm(context, widget.user.uid);
+      return;
+    }
+    setState(() => _index = position > _addPosition ? position - 1 : position);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = Theme.of(context).floatingActionButtonTheme;
     return Scaffold(
       body: IndexedStack(
         index: _index,
         children: [
           const OverviewScreen(),
           OperationsScreen(user: widget.user),
+          const GoalsScreen(),
           ProfileScreen(user: widget.user),
         ],
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (index) => setState(() => _index = index),
+        selectedIndex: _index < _addPosition ? _index : _index + 1,
+        onDestinationSelected: _onSelected,
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.pie_chart_outline),
@@ -43,6 +58,19 @@ class _HomeScreenState extends State<HomeScreen> {
           NavigationDestination(
             icon: const Icon(Icons.swap_vert),
             label: l10n.tabOperations,
+          ),
+          NavigationDestination(
+            icon: CircleAvatar(
+              backgroundColor: colors.backgroundColor,
+              foregroundColor: colors.foregroundColor,
+              child: const Icon(Icons.add),
+            ),
+            label: l10n.add,
+            tooltip: l10n.addOperation,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.flag_outlined),
+            label: l10n.tabGoals,
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline),

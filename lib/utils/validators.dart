@@ -8,7 +8,5 @@ abstract final class Validators {
   /// 6 символов: минимум, который по умолчанию требует Firebase.
   static bool password(String value) => value.length >= 6;
 
-  static bool amount(String value) => (int.tryParse(value) ?? 0) > 0;
-
   static bool balance(String value) => int.tryParse(value) != null;
 }

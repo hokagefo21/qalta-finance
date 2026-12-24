@@ -21,37 +21,6 @@ class OperationsScreen extends StatelessWidget {
 
   final AppUser user;
 
-  /// Открывает форму. Если операцию удалили, предлагает её вернуть.
-  Future<void> _openForm(BuildContext context, [Operation? operation]) async {
-    final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final cubit = context.read<OperationsCubit>();
-    final accounts = context.read<AccountsCubit>().state.accounts;
-    final deleted = await Navigator.of(context).push(
-      OperationFormScreen.route(
-        uid: user.uid,
-        accounts: accounts,
-        initial: operation,
-      ),
-    );
-    if (deleted == null) return;
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(l10n.operationDeleted),
-        duration: const Duration(seconds: 6),
-        persist: false,
-        action: SnackBarAction(
-          label: l10n.undo,
-          onPressed: () async {
-            final error = await cubit.restore(deleted, accounts);
-            if (error == null) return;
-            messenger.showSnackBar(SnackBar(content: Text(error.text(l10n))));
-          },
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -61,13 +30,6 @@ class OperationsScreen extends StatelessWidget {
     );
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabOperations)),
-      floatingActionButton: hasAccounts
-          ? FloatingActionButton(
-              tooltip: l10n.addOperation,
-              onPressed: () => _openForm(context),
-              child: const Icon(Icons.add),
-            )
-          : null,
       body: BlocBuilder<OperationsCubit, OperationsState>(
         builder: (context, state) => Column(
           children: [
@@ -120,11 +82,12 @@ class OperationsScreen extends StatelessWidget {
                       ? l10n.noOperations
                       : l10n.noFiltered,
                   actionLabel: hasAccounts ? l10n.addOperation : null,
-                  onAction: () => _openForm(context),
+                  onAction: () => openOperationForm(context, user.uid),
                 ),
                 DataStatus.success => _OperationList(
                   operations: state.visible,
-                  onOpen: (operation) => _openForm(context, operation),
+                  onOpen: (operation) =>
+                      openOperationForm(context, user.uid, operation),
                 ),
               },
             ),
@@ -162,8 +125,7 @@ class _OperationList extends StatelessWidget {
     }
 
     return ListView(
-      // Снизу оставлено место, чтобы кнопка «+» не закрывала последнюю строку.
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
       children: [
         for (final MapEntry(key: day, value: items) in days.entries) ...[
           Padding(

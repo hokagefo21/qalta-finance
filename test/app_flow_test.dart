@@ -1,8 +1,10 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:finance_tracker/repositories/auth_repository.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/fake_http.dart';
 import 'helpers/test_app.dart';
 
 Finder _field(String label) => find.widgetWithText(TextFormField, label);
@@ -33,7 +35,7 @@ void main() {
     await tester.tap(find.text('Операции'));
     await tester.pumpAndSettle();
     expect(find.text('За этот месяц записей нет'), findsOneWidget);
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.text('Добавить'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Сохранить'));
     await tester.pumpAndSettle();
@@ -61,10 +63,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('−3\u00A0000\u00A0₸'), findsOneWidget);
 
+    // Цель: создание и пополнение.
+    await tester.tap(find.text('Цели'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Новая цель'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_field('На что копите'), 'Ноутбук');
+    await tester.enterText(_field('Нужная сумма, ₸'), '300000');
+    await tester.tap(find.text('Сохранить'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Пополнить'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_field('Сумма, ₸'), '50000');
+    await tester.tap(find.text('Сохранить'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('50\u00A0000\u00A0₸ из 300\u00A0000\u00A0₸'),
+      findsOneWidget,
+    );
+
+    // Профиль: имя и лимит, лимит виден в «Обзоре».
+    await tester.tap(find.text('Профиль'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Изменить профиль'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_field('Имя'), 'Айгерим');
+    await tester.enterText(_field('Лимит трат на месяц, ₸'), '10000');
+    await tester.tap(find.text('Сохранить'));
+    await tester.pumpAndSettle();
+    expect(find.text('Айгерим'), findsOneWidget);
+    await tester.tap(find.text('Обзор'));
+    await tester.pumpAndSettle();
+    expect(find.text('До лимита 7\u00A0000\u00A0₸'), findsOneWidget);
+
     // Смена языка без перезапуска и выход.
     await tester.tap(find.text('Профиль'));
     await tester.pumpAndSettle();
-    expect(find.text('student@mail.kz'), findsOneWidget);
+    expect(find.textContaining('student@mail.kz'), findsOneWidget);
     await tester.tap(find.text('Русский'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Қазақша').last);
@@ -72,6 +107,28 @@ void main() {
     await tester.tap(find.text('Аккаунттан шығу'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(FilledButton, 'Кіру'), findsOneWidget);
+  });
+
+  testWidgets('сбой курсов не прячет счета, повтор загружает', (tester) async {
+    final auth = MockFirebaseAuth();
+    final firestore = FakeFirebaseFirestore();
+    final http = FakeHttp('{}', status: 503);
+    await tester.pumpWidget(
+      await buildTestApp(auth: auth, firestore: firestore, http: http),
+    );
+    await AuthRepository(auth, firestore).register('a@b.kz', 'secret1');
+    await tester.pumpAndSettle();
+    expect(find.text('Kaspi Gold'), findsOneWidget);
+
+    http
+      ..body = ratesJson
+      ..status = 200;
+    await tester.scrollUntilVisible(find.text('Повторить'), 200);
+    await tester.ensureVisible(find.text('Повторить'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Повторить'));
+    await tester.pumpAndSettle();
+    expect(find.text('500,00'), findsOneWidget);
   });
 
   testWidgets('язык и тема восстанавливаются при запуске', (tester) async {

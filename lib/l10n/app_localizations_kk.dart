@@ -120,6 +120,9 @@ class AppLocalizationsKk extends AppLocalizations {
   String get noFiltered => 'Бұл сүзгі бойынша жазба жоқ';
 
   @override
+  String get add => 'Қосу';
+
+  @override
   String get addOperation => 'Операция қосу';
 
   @override
@@ -224,6 +227,105 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get catOtherIncome => 'Басқа кіріс';
+
+  @override
+  String get tabGoals => 'Мақсаттар';
+
+  @override
+  String get rates => 'Теңгеге бағам';
+
+  @override
+  String get ratesEmpty => 'Сервис бағам жібермеді';
+
+  @override
+  String ratesDate(String date) {
+    return 'Жаңартылды: $date';
+  }
+
+  @override
+  String limitLeft(String amount) {
+    return 'Лимитке дейін $amount';
+  }
+
+  @override
+  String limitOver(String amount) {
+    return 'Лимиттен $amount асып кетті';
+  }
+
+  @override
+  String get name => 'Аты';
+
+  @override
+  String get nameEmpty => 'Аты көрсетілмеген';
+
+  @override
+  String get monthlyLimit => 'Айлық шығын лимиті, ₸';
+
+  @override
+  String get limitHint => 'Лимит қажет болмаса, 0';
+
+  @override
+  String get limitNone => 'Айлық лимит қойылмаған';
+
+  @override
+  String limitValue(String amount) {
+    return 'Айлық лимит: $amount';
+  }
+
+  @override
+  String get editProfile => 'Профильді өзгерту';
+
+  @override
+  String get noGoals => 'Мақсат қойыңыз, мысалы ноутбукке немесе сапарға';
+
+  @override
+  String get newGoal => 'Жаңа мақсат';
+
+  @override
+  String get editGoal => 'Мақсатты өзгерту';
+
+  @override
+  String get goalTitle => 'Не үшін жинайсыз';
+
+  @override
+  String get goalTarget => 'Қажетті сома, ₸';
+
+  @override
+  String get goalSaved => 'Жиналғаны, ₸';
+
+  @override
+  String goalProgress(String saved, String target) {
+    return '$target ішінен $saved';
+  }
+
+  @override
+  String get goalDone => 'Мақсатқа жеттіңіз';
+
+  @override
+  String goalUntil(String date) {
+    return '$date дейін';
+  }
+
+  @override
+  String get deadline => 'Мерзімі';
+
+  @override
+  String get noDeadline => 'Мерзімсіз';
+
+  @override
+  String get clearDeadline => 'Мерзімді алып тастау';
+
+  @override
+  String get topUp => 'Толықтыру';
+
+  @override
+  String get topUpHint => 'Шот қалдықтары өзгермейді';
+
+  @override
+  String get deleteGoalQuestion => 'Мақсатты жою керек пе? Қайтару мүмкін емес';
+
+  @override
+  String get errServer => 'Сервис уақытша жауап бермейді. Кейінірек көріңіз';
 
   @override
   String get invalidEmail => 'Email-ді name@mail.kz түрінде енгізіңіз';

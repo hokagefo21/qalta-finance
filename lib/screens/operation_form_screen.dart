@@ -1,17 +1,53 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../cubit/accounts_cubit.dart';
 import '../cubit/operation_form_cubit.dart';
+import '../cubit/operations_cubit.dart';
 import '../l10n/app_localizations.dart';
 import '../models/account.dart';
 import '../models/operation.dart';
 import '../repositories/operations_repository.dart';
 import '../utils/app_error.dart';
-import '../utils/validators.dart';
 import '../widgets/labels.dart';
+import '../widgets/money_field.dart';
 import '../widgets/operation_tile.dart';
+
+/// Открывает форму операции. Если операцию удалили, предлагает её вернуть.
+Future<void> openOperationForm(
+  BuildContext context,
+  String uid, [
+  Operation? operation,
+]) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final cubit = context.read<OperationsCubit>();
+  final accounts = context.read<AccountsCubit>().state.accounts;
+  if (accounts.isEmpty) {
+    messenger.showSnackBar(SnackBar(content: Text(l10n.noAccounts)));
+    return;
+  }
+  final deleted = await Navigator.of(context).push(
+    OperationFormScreen.route(uid: uid, accounts: accounts, initial: operation),
+  );
+  if (deleted == null) return;
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(l10n.operationDeleted),
+      duration: const Duration(seconds: 6),
+      persist: false,
+      action: SnackBarAction(
+        label: l10n.undo,
+        onPressed: () async {
+          final error = await cubit.restore(deleted, accounts);
+          if (error == null) return;
+          messenger.showSnackBar(SnackBar(content: Text(error.text(l10n))));
+        },
+      ),
+    ),
+  );
+}
 
 /// Создание и правка операции.
 class OperationFormScreen extends StatefulWidget {
@@ -177,18 +213,11 @@ class _OperationFormScreenState extends State<OperationFormScreen> {
                       ),
                     ),
                     Expanded(
-                      child: TextFormField(
+                      child: MoneyField(
                         controller: _amount,
                         autofocus: initial == null,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(10),
-                        ],
-                        decoration: InputDecoration(labelText: l10n.amount),
-                        validator: (value) => Validators.amount(value ?? '')
-                            ? null
-                            : l10n.invalidAmount,
+                        label: l10n.amount,
+                        errorText: l10n.invalidAmount,
                       ),
                     ),
                   ],
